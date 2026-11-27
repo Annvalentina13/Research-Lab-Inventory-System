@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Equipment{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h2>Equipment</h2>
+      <p class="page-hint">All lab equipment, where it is kept and whether it is free to use.</p>
+    </div>
+    <button id="add-equipment-button" class="btn" hidden>+ Add equipment</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Model</th>
+          <th>Serial no</th>
+          <th>Lab</th>
+          <th>Status</th>
+          <th>Cost</th>
+          <th>Purchase date</th>
+          <th id="actions-head" hidden>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="equipment-body"></tbody>
+    </table>
+  </div>
+
+  <!-- The pop-up form, used for both Add and Edit -->
+  <div id="equipment-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Add equipment</h3>
+
+      <form id="equipment-form">
+        <label for="equipment-name">Equipment name</label>
+        <input type="text" id="equipment-name" required>
+
+        <label for="category">Category (optional)</label>
+        <input type="text" id="category">
+
+        <label for="model">Model (optional)</label>
+        <input type="text" id="model">
+
+        <label for="serial-no">Serial number</label>
+        <input type="text" id="serial-no" required>
+
+        <label for="lab-id">Lab</label>
+        <select id="lab-id" required></select>
+
+        <label for="status">Status</label>
+        <select id="status" required>
+          <option value="Available">Available</option>
+          <option value="Under Maintenance">Under Maintenance</option>
+          <option value="Retired">Retired</option>
+        </select>
+
+        <label for="purchase-cost">Purchase cost in ₹ (optional)</label>
+        <input type="number" id="purchase-cost" min="0" step="0.01">
+
+        <label for="purchase-date">Purchase date (optional)</label>
+        <input type="date" id="purchase-date">
+
+        <!-- CHANGED: was a number box, now a dropdown of supplier names -->
+        <label for="supplier-id">Supplier (optional)</label>
+        <select id="supplier-id"></select>
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-button" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/equipment.js"></script>
+{% endblock %}

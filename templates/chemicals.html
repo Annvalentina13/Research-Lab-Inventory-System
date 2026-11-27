@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Chemicals{% endblock %}
+
+{% block content %}
+  <style>
+    .row-warning td { background: #fff7e6; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .badge-low { background: #fde8c8; color: #7a4300; }
+    .badge-expiry { background: #fcd9d9; color: #8a1c1c; }
+    .filter-row { margin-bottom: 12px; }
+  </style>
+
+  <div class="page-header">
+    <div>
+      <h2>Chemicals</h2>
+      <p class="page-hint">Chemical stock, where it is kept, and which bottles need attention.</p>
+    </div>
+    <button id="add-chemical-button" class="btn" hidden>+ Add chemical</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="filter-row">
+    <label for="filter-box">Show: </label>
+    <select id="filter-box">
+      <option value="all">All chemicals</option>
+      <option value="low">Low stock only</option>
+      <option value="expiry">Expired or expiring soon</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>CAS number</th>
+          <th>Hazard</th>
+          <th>Stock</th>
+          <th>Reorder at</th>
+          <th>Expiry date</th>
+          <th>Lab</th>
+          <th>Alerts</th>
+          <th id="actions-head" hidden>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="chemicals-body"></tbody>
+    </table>
+  </div>
+
+  <!-- The pop-up form, used for both Add and Edit -->
+  <div id="chemical-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Add chemical</h3>
+
+      <form id="chemical-form">
+        <label for="chemical-name">Chemical name</label>
+        <input type="text" id="chemical-name" required>
+
+        <label for="cas-number">CAS number</label>
+        <input type="text" id="cas-number" required>
+
+        <label for="formula">Formula (optional)</label>
+        <input type="text" id="formula">
+
+        <label for="hazard-class">Hazard class</label>
+        <select id="hazard-class">
+          <option value="None">None</option>
+          <option value="Flammable">Flammable</option>
+          <option value="Corrosive">Corrosive</option>
+          <option value="Toxic">Toxic</option>
+        </select>
+
+        <label for="quantity">Quantity in stock</label>
+        <input type="number" id="quantity" min="0" step="0.01" required>
+
+        <label for="unit">Unit</label>
+        <select id="unit">
+          <option value="g">g</option>
+          <option value="kg">kg</option>
+          <option value="mg">mg</option>
+          <option value="L">L</option>
+          <option value="mL">mL</option>
+        </select>
+
+        <label for="reorder-level">Reorder level (optional, default 10)</label>
+        <input type="number" id="reorder-level" min="0" step="0.01">
+
+        <label for="expiry-date">Expiry date (optional)</label>
+        <input type="date" id="expiry-date">
+
+        <label for="storage-location">Storage location (optional)</label>
+        <input type="text" id="storage-location">
+
+        <label for="lab-id">Lab</label>
+        <select id="lab-id" required></select>
+
+        <!-- CHANGED: was a number box, now a dropdown of supplier names -->
+        <label for="supplier-id">Supplier (optional)</label>
+        <select id="supplier-id"></select>
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-button" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/chemicals.js"></script>
+{% endblock %}

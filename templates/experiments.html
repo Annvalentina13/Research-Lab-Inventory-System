@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Experiments{% endblock %}
+
+{% block content %}
+  <style>
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .badge-count { background: #e3ecfa; color: #1f3f7a; }
+
+    /* The experiment form is long, so let the pop-ups scroll */
+    #experiment-modal .modal,
+    #view-modal .modal {
+      max-height: 90vh;
+      overflow-y: auto;
+      width: 600px;
+      max-width: 95vw;
+    }
+    #experiment-modal textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: inherit;
+      padding: 6px;
+    }
+    .checklist-title { margin: 18px 0 6px; }
+    .checklist-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .checklist-row select { flex: 2; min-width: 0; }
+    .checklist-row input { flex: 1; min-width: 0; }
+    .unit-label { min-width: 36px; font-size: 13px; color: #555; }
+
+    /* The read-only "diary page" */
+    .detail-block { margin: 0 0 12px; white-space: pre-wrap; }
+    .detail-block strong { display: block; color: #444; font-size: 13px; }
+    .detail-list { margin: 4px 0 12px 18px; padding: 0; }
+  </style>
+
+  <div class="page-header">
+    <div>
+      <h2>Experiments</h2>
+      <p id="page-hint" class="page-hint">The lab diary: what was done, with which chemicals and equipment.</p>
+    </div>
+    <button id="add-experiment-button" class="btn">+ Add experiment</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Lab</th>
+          <th>Scientist</th>
+          <th>Date</th>
+          <th>Chemicals</th>
+          <th>Equipment</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="experiments-body"></tbody>
+    </table>
+  </div>
+
+  <!-- The pop-up form for writing a new diary page -->
+  <div id="experiment-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Add experiment</h3>
+
+      <form id="experiment-form">
+        <label for="exp-title">Title</label>
+        <input type="text" id="exp-title" maxlength="150" required>
+
+        <label for="exp-lab">Lab</label>
+        <select id="exp-lab" required></select>
+
+        <label for="exp-date">Date of experiment</label>
+        <input type="date" id="exp-date" required>
+
+        <label for="exp-objective">Objective (optional)</label>
+        <textarea id="exp-objective" rows="2"></textarea>
+
+        <label for="exp-procedure">Procedure notes (optional)</label>
+        <textarea id="exp-procedure" rows="3"></textarea>
+
+        <label for="exp-observations">Observations (optional)</label>
+        <textarea id="exp-observations" rows="3"></textarea>
+
+        <label for="exp-result">Result summary (optional)</label>
+        <textarea id="exp-result" rows="2"></textarea>
+
+        <h4 class="checklist-title">Chemicals used</h4>
+        <div id="chemical-rows"></div>
+        <button type="button" id="add-chemical-row" class="btn btn-secondary">+ Add chemical</button>
+
+        <h4 class="checklist-title">Equipment used</h4>
+        <div id="equipment-rows"></div>
+        <button type="button" id="add-equipment-row" class="btn btn-secondary">+ Add equipment</button>
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-button" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- The pop-up that shows one diary page (read-only) -->
+  <div id="view-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="view-title">Experiment</h3>
+      <div id="view-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="view-close" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/experiments.js"></script>
+{% endblock %}

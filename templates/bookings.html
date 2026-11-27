@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Bookings{% endblock %}
+
+{% block content %}
+  <style>
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .badge-confirmed { background: #d9f2e1; color: #17613a; }
+    .badge-pending { background: #fdf0c8; color: #6b4e00; }
+    .badge-cancelled { background: #e6e6e6; color: #444444; }
+    .badge-completed { background: #d9e8fa; color: #1b4a85; }
+    .filter-row { margin-bottom: 12px; }
+  </style>
+
+  <div class="page-header">
+    <div>
+      <h2>Equipment bookings</h2>
+      <p class="page-hint">Reserve a machine for a time slot, and see who has booked what.</p>
+    </div>
+    <button id="add-booking-button" class="btn">+ Book equipment</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="filter-row">
+    <label for="view-box">Show: </label>
+    <select id="view-box">
+      <option value="mine">My bookings</option>
+      <option value="all">All bookings</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Equipment</th>
+          <th>Booked by</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Purpose</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="bookings-body"></tbody>
+    </table>
+  </div>
+
+  <!-- The pop-up form for a new booking -->
+  <div id="booking-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Book equipment</h3>
+
+      <form id="booking-form">
+        <label for="equipment-id">Equipment</label>
+        <select id="equipment-id" required></select>
+
+        <label for="start-time">Start</label>
+        <input type="datetime-local" id="start-time" required>
+
+        <label for="end-time">End</label>
+        <input type="datetime-local" id="end-time" required>
+
+        <label for="purpose">Purpose (optional)</label>
+        <input type="text" id="purpose" maxlength="255">
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Close</button>
+          <button type="submit" id="save-button" class="btn">Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/bookings.js"></script>
+{% endblock %}

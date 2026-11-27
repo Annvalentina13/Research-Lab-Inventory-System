@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Consumables{% endblock %}
+
+{% block content %}
+  <style>
+    .row-warning td { background: #fff7e6; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .badge-low { background: #fde8c8; color: #7a4300; }
+    .badge-expiry { background: #fcd9d9; color: #8a1c1c; }
+    .badge-ok { background: #d9f2dc; color: #1c6b2a; }
+    .filter-row { margin-bottom: 12px; }
+    .section-title { margin-top: 36px; }
+  </style>
+
+  <div class="page-header">
+    <div>
+      <h2>Consumables</h2>
+      <p class="page-hint">Gloves, tubes, tips and other items that get used up, and how much is left.</p>
+    </div>
+    <button id="add-item-button" class="btn" hidden>+ Add item</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="filter-row">
+    <label for="filter-box">Show: </label>
+    <select id="filter-box">
+      <option value="all">All items</option>
+      <option value="low">Low stock only</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Item</th>
+          <th>Lab</th>
+          <th>Stock</th>
+          <th>Reorder at</th>
+          <th>Alerts</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="items-body"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== My requests (everyone sees this) ===== -->
+  <h3 class="section-title">My requests</h3>
+  <p class="page-hint">Slips you have sent. Stock only goes down once a slip is approved.</p>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Item</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>Requested on</th>
+          <th>Reviewed by</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody id="my-requests-body"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== Requests to review (Admin and Lab Staff only) ===== -->
+  <div id="review-section" hidden>
+    <h3 class="section-title">Requests to review</h3>
+    <p class="page-hint">Approve a slip to take the items out of stock, or reject it to leave the stock alone.</p>
+
+    <div class="filter-row">
+      <label for="review-filter">Show: </label>
+      <select id="review-filter">
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+        <option value="all">All</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Item</th>
+            <th>Requested by</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Requested on</th>
+            <th>Remarks</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="review-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- The pop-up form, used for both Add and Edit -->
+  <div id="item-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Add item</h3>
+
+      <form id="item-form">
+        <label for="item-name">Item name</label>
+        <input type="text" id="item-name" required>
+
+        <label for="lab-id">Lab</label>
+        <select id="lab-id" required></select>
+
+        <label for="unit">Unit (optional, default pcs)</label>
+        <input type="text" id="unit" maxlength="15" placeholder="pcs">
+
+        <!-- Only shown when ADDING. Stock changes later with Restock. -->
+        <div id="stock-field">
+          <label for="stock-qty">Starting stock (optional, default 0)</label>
+          <input type="number" id="stock-qty" min="0" step="1">
+        </div>
+
+        <label for="reorder-level">Reorder level (optional, default 5)</label>
+        <input type="number" id="reorder-level" min="0" step="1">
+
+        <label for="supplier-id">Supplier (optional)</label>
+        <select id="supplier-id"></select>
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-button" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/consumables.js"></script>
+{% endblock %}

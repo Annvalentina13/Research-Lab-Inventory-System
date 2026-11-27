@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Chemical Issues{% endblock %}
+
+{% block content %}
+  <style>
+    .filter-row { margin-bottom: 12px; }
+  </style>
+
+  <div class="page-header">
+    <div>
+      <h2>Chemical issues</h2>
+      <p class="page-hint">The sign-out sheet: who took which chemical, and how much.</p>
+    </div>
+    <button id="add-issue-button" class="btn">+ Take chemical</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="filter-row" id="filter-row">
+    <label for="view-box">Show: </label>
+    <select id="view-box">
+      <option value="mine">My issues</option>
+      <option value="all">All issues</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Chemical</th>
+          <th>Quantity</th>
+          <th>Taken by</th>
+          <th>Date</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody id="issues-body"></tbody>
+    </table>
+  </div>
+
+  <!-- The pop-up form for taking a chemical -->
+  <div id="issue-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Take a chemical</h3>
+
+      <form id="issue-form">
+        <label for="chemical-id">Chemical</label>
+        <select id="chemical-id" required></select>
+
+        <label for="quantity-issued">Quantity</label>
+        <input type="number" id="quantity-issued" min="0.01" step="0.01" required>
+
+        <label for="purpose">Purpose (optional)</label>
+        <input type="text" id="purpose" maxlength="255">
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Close</button>
+          <button type="submit" id="save-button" class="btn">Take</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/chemical_issues.js"></script>
+{% endblock %}

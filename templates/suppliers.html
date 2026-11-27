@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Suppliers{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h2>Suppliers</h2>
+      <p class="page-hint">The shops and companies we buy equipment and chemicals from.</p>
+    </div>
+    <button id="add-supplier-button" class="btn" hidden>+ Add supplier</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Supplier</th>
+          <th>Contact person</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th id="actions-head" hidden>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="suppliers-body"></tbody>
+    </table>
+  </div>
+
+  <!-- The pop-up form, used for both Add and Edit -->
+  <div id="supplier-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Add supplier</h3>
+
+      <form id="supplier-form">
+        <label for="supplier-name">Supplier name</label>
+        <input type="text" id="supplier-name" maxlength="100" required>
+
+        <label for="contact-person">Contact person (optional)</label>
+        <input type="text" id="contact-person" maxlength="100">
+
+        <label for="email">Email (optional)</label>
+        <input type="email" id="email" maxlength="120">
+
+        <label for="phone">Phone (optional, 5 to 15 characters)</label>
+        <input type="text" id="phone" maxlength="15">
+
+        <label for="address">Address (optional)</label>
+        <input type="text" id="address" maxlength="255">
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-button" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/suppliers.js"></script>
+{% endblock %}

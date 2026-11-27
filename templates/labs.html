@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Labs{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h2>Labs</h2>
+      <p class="page-hint">All research labs and who looks after them.</p>
+    </div>
+    <button id="add-lab-button" class="btn" hidden>+ Add lab</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Lab name</th>
+          <th>Room</th>
+          <th>Building</th>
+          <th>Capacity</th>
+          <th>In-charge (user ID)</th>
+          <th id="actions-head" hidden>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="labs-body"></tbody>
+    </table>
+  </div>
+
+  <!-- The pop-up form, used for both Add and Edit -->
+  <div id="lab-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modal-title">Add lab</h3>
+
+      <form id="lab-form">
+        <label for="lab-name">Lab name</label>
+        <input type="text" id="lab-name" required>
+
+        <label for="room-no">Room number</label>
+        <input type="text" id="room-no" required>
+
+        <label for="building">Building</label>
+        <input type="text" id="building" required>
+
+        <label for="capacity">Capacity (people)</label>
+        <input type="number" id="capacity" min="1" required>
+
+        <label for="incharge-id">In-charge user ID (optional)</label>
+        <input type="number" id="incharge-id" min="1">
+
+        <div id="modal-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="save-button" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/labs.js"></script>
+{% endblock %}

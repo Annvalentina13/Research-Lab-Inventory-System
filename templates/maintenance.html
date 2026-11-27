@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Maintenance{% endblock %}
+
+{% block content %}
+  <style>
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .badge-scheduled { background: #fdf0c8; color: #6b4e00; }
+    .badge-in-progress { background: #d9e8fa; color: #1b4a85; }
+    .badge-completed { background: #d9f2e1; color: #17613a; }
+    .filter-row { margin-bottom: 12px; }
+  </style>
+
+  <div class="page-header">
+    <div>
+      <h2>Equipment maintenance</h2>
+      <p class="page-hint">Plan repairs and servicing, start them, and mark them finished.</p>
+    </div>
+    <button id="add-job-button" class="btn">+ Schedule maintenance</button>
+  </div>
+
+  <div id="page-message" class="message"></div>
+
+  <div class="filter-row">
+    <label for="status-filter">Show: </label>
+    <select id="status-filter">
+      <option value="">All jobs</option>
+      <option value="Scheduled">Scheduled</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Equipment</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Started</th>
+          <th>Ended</th>
+          <th>Cost</th>
+          <th>Done by</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="maint-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Pop-up 1: schedule a new job -->
+  <div id="job-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Schedule maintenance</h3>
+
+      <form id="job-form">
+        <label for="equipment-id">Equipment</label>
+        <select id="equipment-id" required></select>
+
+        <label for="maint-type">Type of work</label>
+        <select id="maint-type" required>
+          <option value="Preventive">Preventive (regular check-up)</option>
+          <option value="Corrective">Corrective (fixing a problem)</option>
+          <option value="Calibration">Calibration (making it accurate)</option>
+        </select>
+
+        <label for="start-date">Start date</label>
+        <input type="date" id="start-date" required>
+
+        <label for="job-status">When does it begin?</label>
+        <select id="job-status">
+          <option value="Scheduled">Planned for later (Scheduled)</option>
+          <option value="In Progress">Starting right now (In Progress)</option>
+        </select>
+
+        <label for="job-cost">Cost in rupees (optional)</label>
+        <input type="number" id="job-cost" min="0" step="0.01">
+
+        <label for="job-description">Description (optional)</label>
+        <input type="text" id="job-description" maxlength="255">
+
+        <div id="job-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="job-cancel-button" class="btn btn-secondary">Close</button>
+          <button type="submit" id="job-save-button" class="btn">Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pop-up 2: finish a job -->
+  <div id="complete-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Complete maintenance</h3>
+
+      <form id="complete-form">
+        <label for="end-date">Finished on</label>
+        <input type="date" id="end-date" required>
+
+        <label for="final-cost">Final cost in rupees (leave empty to keep the old cost)</label>
+        <input type="number" id="final-cost" min="0" step="0.01">
+
+        <div id="complete-message" class="message"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="complete-cancel-button" class="btn btn-secondary">Close</button>
+          <button type="submit" id="complete-save-button" class="btn">Mark completed</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/maintenance.js"></script>
+{% endblock %}

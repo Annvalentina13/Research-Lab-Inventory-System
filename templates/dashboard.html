@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}RLIMS - Dashboard{% endblock %}
+
+{% block content %}
+  <style>
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 16px;
+      padding: 34px 40px;
+      border-radius: 24px;
+      color: #ffffff;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 26px 26px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 26px 26px,
+        linear-gradient(120deg, #0f766e 0%, #0e7490 55%, #1e40af 100%);
+    }
+    .hero-glow {
+      position: absolute;
+      right: -50px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 70%);
+    }
+    .hero-flask {
+      position: absolute;
+      right: 70px;
+      bottom: -8px;
+      width: 170px;
+      height: 170px;
+      fill: rgba(255, 255, 255, 0.12);
+      stroke: rgba(255, 255, 255, 0.6);
+      stroke-width: 0.6;
+    }
+    .hero-content { position: relative; max-width: 580px; }
+    .hero-title { font-size: 30px; font-weight: 800; }
+    .hero-text {
+      margin: 10px 0 22px 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f766e;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hero-btn:hover { filter: brightness(0.95); }
+    .hero-btn.ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .stat-chip {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .dash-grid.single { grid-template-columns: 1fr; }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(15, 60, 70, 0.07);
+      padding: 18px 0 6px 0;
+      overflow-x: auto;
+    }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 20px 10px 20px;
+    }
+    .panel-head h3 { margin: 0; font-size: 16px; }
+    .panel-head a { color: #0f766e; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+    .cell-main { font-weight: 600; }
+    .cell-sub { margin-top: 2px; font-size: 12px; color: #52667a; font-weight: 500; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; }
+
+    .badge {
+      display: inline-block;
+      margin: 0 4px 2px 0;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-low { background: #ffe4e6; color: #9f1239; }
+    .badge-expiring { background: #fef3c7; color: #92400e; }
+    .badge-expired { background: #fee2e2; color: #991b1b; }
+    .badge-confirmed { background: #d9f2e1; color: #17613a; }
+    .badge-pending { background: #fdf0c8; color: #6b4e00; }
+
+    @media (max-width: 900px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .hero { padding: 26px 22px; }
+      .hero-flask { display: none; }
+    }
+  </style>
+
+  <h2>Dashboard</h2>
+  <p class="page-hint">A quick look at what is happening in the labs.</p>
+
+  <div id="dashboard-message" class="message"></div>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <svg class="hero-flask" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>
+    <div class="hero-content">
+      <div class="hero-title" id="hero-title">Welcome</div>
+      <p class="hero-text" id="hero-text">Here is what is happening in the labs.</p>
+      <div class="hero-actions">
+        <a class="hero-btn" href="/bookings">+ Book equipment</a>
+        <a class="hero-btn ghost" href="/chemical-issues">Take chemical</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="stat-grid" class="stat-grid"></div>
+
+  <div id="dash-grid" class="dash-grid">
+    <div class="panel" id="attention-panel">
+      <div class="panel-head"><h3>Needs attention</h3></div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Item</th><th>Where</th><th>Left</th><th>Status</th></tr>
+        </thead>
+        <tbody id="attention-body"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Active bookings</h3><a href="/bookings">View all</a></div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Equipment</th><th>Booked by</th><th>When</th><th>Status</th></tr>
+        </thead>
+        <tbody id="bookings-body"></tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/dashboard.js"></script>
+{% endblock %}
